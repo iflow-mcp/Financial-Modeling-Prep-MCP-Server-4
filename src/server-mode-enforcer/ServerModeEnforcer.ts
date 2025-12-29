@@ -17,7 +17,7 @@ import type { ServerMode, ToolSet } from '../types/index.js';
  * const enforcer = ServerModeEnforcer.getInstance();
  * const override = enforcer.serverModeOverride;
  * if (override) {
- *   console.log(`Server mode enforced: ${override}`);
+ *   console.error(`Server mode enforced: ${override}`);
  * }
  * ```
  */

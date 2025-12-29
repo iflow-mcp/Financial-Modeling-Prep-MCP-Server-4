@@ -95,7 +95,7 @@ export function registerToolsBySet(
     }
   }
 
-  console.log(
+  console.error(
     `Loaded ${modulesToLoad.length} modules for tool sets: ${toolSets.join(
       ", "
     )}`

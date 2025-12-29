@@ -58,16 +58,16 @@ export class FmpMcpServer {
 
     try {
       this.httpServer = this.app.listen(port, () => {
-        console.log(
+        console.error(
           `[FmpMcpServer] 🚀 MCP Server started successfully on port ${port}`
         );
-        console.log(
+        console.error(
           `[FmpMcpServer] 🧠 Client storage configured with maxSize: ${this.cache["maxSize"]}, ttl: ${this.cache["ttl"]}ms`
         );
-        console.log(
+        console.error(
           `[FmpMcpServer] 🏥 Health endpoint available at http://localhost:${port}/healthcheck`
         );
-        console.log(
+        console.error(
           `[FmpMcpServer] 🔌 MCP endpoint available at http://localhost:${port}/mcp`
         );
       });
@@ -91,22 +91,22 @@ export class FmpMcpServer {
    */
   public stop(): void {
     try {
-      console.log("[FmpMcpServer] 🛑 Initiating server shutdown...");
+      console.error("[FmpMcpServer] 🛑 Initiating server shutdown...");
 
       // Stop the cache's background cleanup tasks first
       this.cache.stop();
-      console.log("[FmpMcpServer] ✅ Client storage stopped");
+      console.error("[FmpMcpServer] ✅ Client storage stopped");
 
       // Close the HTTP server
       if (this.httpServer) {
         this.httpServer.close(() => {
-          console.log(
+          console.error(
             "[FmpMcpServer] ✅ Stateful MCP Server stopped successfully"
           );
         });
         this.httpServer = null;
       } else {
-        console.log("[FmpMcpServer] ℹ️  Server was not running");
+        console.error("[FmpMcpServer] ℹ️  Server was not running");
       }
     } catch (error) {
       console.error("[FmpMcpServer] ❌ Error during server shutdown:", error);
@@ -190,7 +190,7 @@ export class FmpMcpServer {
         }
       });
 
-      console.log("[McpServer] ✅ Routes configured successfully");
+      console.error("[McpServer] ✅ Routes configured successfully");
     } catch (error) {
       console.error("[McpServer] ❌ Failed to setup routes:", error);
       throw error;
@@ -237,20 +237,20 @@ export class FmpMcpServer {
         const shouldReuse = this._shouldReuse(cached, desiredMode, desiredStaticToolSets);
 
         if (shouldReuse) {
-          console.log(
+          console.error(
             `[FmpMcpServer] ✅ Reusing cached resources for client: ${clientId}`
           );
           return cached.mcpServer;
         }
 
-        console.log(
+        console.error(
           `[FmpMcpServer] ♻️ Recreating resources for client: ${clientId} (cached mode: ${cached.mode}, desired mode: ${desiredMode})`
         );
         // Fall through to create a new instance and replace cache
       }
 
       // Create new server using factory's comprehensive method
-      console.log(
+      console.error(
         `[FmpMcpServer] 🔧 Creating new resources for client: ${clientId}`
       );
       const result = this.serverFactory.createServer({
@@ -258,7 +258,7 @@ export class FmpMcpServer {
         serverAccessToken: this.serverOptions.accessToken,
       });
 
-      console.log(
+      console.error(
         `[FmpMcpServer] ✅ Client ${clientId} created successfully with mode: ${result.mode}`
       );
 

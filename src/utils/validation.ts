@@ -29,7 +29,7 @@ export interface ToolSetsValidationResult {
  * ```typescript
  * const result = validateAndSanitizeToolsetName("  search  ");
  * if (result.isValid) {
- *   console.log(result.sanitized); // "search"
+ *   console.error(result.sanitized); // "search"
  * } else {
  *   console.error(result.error);
  * }
@@ -83,9 +83,9 @@ export function validateAndSanitizeToolsetName(
  * @example
  * ```typescript
  * const result = validateToolSets(["search", "", "invalid", "quotes"]);
- * console.log(result.valid);   // ["search", "quotes"]
- * console.log(result.invalid); // ["", "invalid"]
- * console.log(result.errors);  // ["Empty tool set found", "Toolset 'invalid' not found..."]
+ * console.error(result.valid);   // ["search", "quotes"]
+ * console.error(result.invalid); // ["", "invalid"]
+ * console.error(result.errors);  // ["Empty tool set found", "Toolset 'invalid' not found..."]
  * ```
  */
 export function validateToolSets(toolSets: unknown[]): ToolSetsValidationResult {
@@ -156,7 +156,7 @@ export function validateDynamicToolDiscoveryConfig(value: unknown): boolean {
  * @example
  * ```typescript
  * const toolsets = parseCommaSeparatedToolSets("search, company, invalid, quotes");
- * console.log(toolsets); // ["search", "company", "quotes"] (invalid is filtered out)
+ * console.error(toolsets); // ["search", "company", "quotes"] (invalid is filtered out)
  * ```
  */
 export function parseCommaSeparatedToolSets(input: string): ToolSet[] {

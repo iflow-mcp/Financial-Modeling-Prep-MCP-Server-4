@@ -1,7 +1,7 @@
 {
-  "name": "financial-modeling-prep-mcp-server",
+  "name": "@iflow-mcp/financial-modeling-prep-mcp-server",
   "version": "2.5.3",
-  "mcpName": "io.github.imbenrabi/financial-modeling-prep-mcp-server",
+  "mcpName": "io.github.iflow-mcp/financial-modeling-prep-mcp-server",
   "description": "Model Context Protocol server for Financial Modeling Prep (FMP) API, exposing 250+ tools for financial data, market insights, and analysis.",
   "main": "dist/index.js",
   "type": "module",
@@ -72,12 +72,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server"
+    "url": "https://github.com/iflow-mcp/Financial-Modeling-Prep-MCP-Server-4"
   },
   "bugs": {
-    "url": "https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server/issues"
+    "url": "https://github.com/iflow-mcp/Financial-Modeling-Prep-MCP-Server-4/issues"
   },
-  "homepage": "https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server",
+  "homepage": "https://github.com/iflow-mcp/Financial-Modeling-Prep-MCP-Server-4",
   "keywords": [
     "mcp",
     "ai",

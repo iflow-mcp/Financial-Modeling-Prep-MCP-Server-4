@@ -11,12 +11,12 @@ import type { ToolSet } from "../types/index.js";
  * @param toolsetManager The DynamicToolsetManager instance for this session
  */
 export function registerMetaTools(server: McpServer, toolsetManager: DynamicToolsetManager): void {
-  console.log('Server starting in DYNAMIC mode - Registering meta-tools');
+  console.error('Server starting in DYNAMIC mode - Registering meta-tools');
 
   // Use the provided toolset manager instance (per-session isolation)
   const availableToolsets = toolsetManager.getAvailableToolsets();
   
-  console.log(`Available toolsets: ${availableToolsets.join(', ')}`);
+  console.error(`Available toolsets: ${availableToolsets.join(', ')}`);
 
   const toolsetDescriptionList = generateToolsetDescriptionList(availableToolsets);
 
@@ -29,13 +29,13 @@ export function registerMetaTools(server: McpServer, toolsetManager: DynamicTool
     },
     async ({ toolsetName }: { toolsetName: ToolSet }) => {
       try {
-        console.log(`Meta-tool called: enable_toolset(${toolsetName})`);
+        console.error(`Meta-tool called: enable_toolset(${toolsetName})`);
         
         // Use the per-session manager to enable the toolset
         const result = await toolsetManager.enableToolset(toolsetName);
         
         if (result.success) {
-          console.log(`Successfully enabled toolset: ${toolsetName}`);
+          console.error(`Successfully enabled toolset: ${toolsetName}`);
           return {
             content: [
               {
@@ -45,7 +45,7 @@ export function registerMetaTools(server: McpServer, toolsetManager: DynamicTool
             ]
           };
         } else {
-          console.log(`Failed to enable toolset: ${toolsetName} - ${result.message}`);
+          console.error(`Failed to enable toolset: ${toolsetName} - ${result.message}`);
           return {
             content: [
               {
@@ -81,13 +81,13 @@ export function registerMetaTools(server: McpServer, toolsetManager: DynamicTool
     },
     async ({ toolsetName }: { toolsetName: ToolSet }) => {
       try {
-        console.log(`Meta-tool called: disable_toolset(${toolsetName})`);
+        console.error(`Meta-tool called: disable_toolset(${toolsetName})`);
         
         // Use the per-session manager to disable the toolset
         const result = await toolsetManager.disableToolset(toolsetName);
         
         if (result.success) {
-          console.log(`Successfully disabled toolset: ${toolsetName}`);
+          console.error(`Successfully disabled toolset: ${toolsetName}`);
           return {
             content: [
               {
@@ -97,7 +97,7 @@ export function registerMetaTools(server: McpServer, toolsetManager: DynamicTool
             ]
           };
         } else {
-          console.log(`Failed to disable toolset: ${toolsetName} - ${result.message}`);
+          console.error(`Failed to disable toolset: ${toolsetName} - ${result.message}`);
           return {
             content: [
               {
@@ -178,7 +178,7 @@ export function registerMetaTools(server: McpServer, toolsetManager: DynamicTool
     }
   );
 
-  console.log(`Meta-tools registered: enable_toolset, disable_toolset, get_toolset_status`);
+  console.error(`Meta-tools registered: enable_toolset, disable_toolset, get_toolset_status`);
 }
 
 /**

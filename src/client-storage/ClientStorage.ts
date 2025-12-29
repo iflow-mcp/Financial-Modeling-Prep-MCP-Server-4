@@ -44,7 +44,7 @@ export class ClientStorage {
     if (!entry) return null;
 
     if (Date.now() - entry.lastAccessed > this.ttl) {
-      console.log(`[ClientStorage] Client ${clientId} expired. Deleting.`);
+      console.error(`[ClientStorage] Client ${clientId} expired. Deleting.`);
       this.delete(clientId);
       return null;
     }
@@ -77,17 +77,17 @@ export class ClientStorage {
   private evictLeastRecentlyUsed(): void {
     const lruClientId = this.storage.keys().next().value;
     if (lruClientId) {
-      console.log(`[ClientStorage] Max size reached. Evicting least recently used client: ${lruClientId}`);
+      console.error(`[ClientStorage] Max size reached. Evicting least recently used client: ${lruClientId}`);
       this.delete(lruClientId);
     }
   }
 
   private pruneExpired(): void {
     const now = Date.now();
-    console.log(`[ClientStorage] Pruning expired clients...`);
+    console.error(`[ClientStorage] Pruning expired clients...`);
     for (const [clientId, entry] of this.storage.entries()) {
       if (now - entry.lastAccessed > this.ttl) {
-        console.log(`[ClientStorage] Pruning expired client: ${clientId}`);
+        console.error(`[ClientStorage] Pruning expired client: ${clientId}`);
         this.delete(clientId);
       }
     }

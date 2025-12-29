@@ -24,7 +24,7 @@ import { DEFAULT_PORT } from "../constants/index.js";
 export function showHelp(
   availableToolSets: Array<{ key: ToolSet; definition: ToolSetDefinition }>
 ): void {
-  console.log(`
+  console.error(`
 Financial Modeling Prep MCP Server
 
 Usage: npm start [options]
@@ -45,12 +45,12 @@ Available Tool Sets:
 `);
 
   availableToolSets.forEach(({ key, definition }) => {
-    console.log(`  ${key.padEnd(20)} ${definition.name}`);
-    console.log(`  ${" ".repeat(20)} ${definition.description}`);
-    console.log();
+    console.error(`  ${key.padEnd(20)} ${definition.name}`);
+    console.error(`  ${" ".repeat(20)} ${definition.description}`);
+    console.error();
   });
 
-  console.log(`
+  console.error(`
 Examples:
   npm start                                    # Legacy mode (all tools)
   npm start -- --port 4000                    # Custom port

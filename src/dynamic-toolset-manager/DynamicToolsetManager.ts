@@ -174,7 +174,7 @@ export class DynamicToolsetManager {
         // Don't fail the entire operation for notification errors
       }
 
-      console.log(`Dynamic toolset enabled: ${sanitizedToolsetName} (${modulesToLoad.length} modules)`);
+      console.error(`Dynamic toolset enabled: ${sanitizedToolsetName} (${modulesToLoad.length} modules)`);
       
       return {
         success: true,
@@ -243,7 +243,7 @@ export class DynamicToolsetManager {
       
       for (const moduleName of modulesToUnregister) {
         this.registeredModules.delete(moduleName);
-        console.log(`Module unregistered (state tracking): ${moduleName}`);
+        console.error(`Module unregistered (state tracking): ${moduleName}`);
       }
 
       // Mark toolset as inactive
@@ -254,7 +254,7 @@ export class DynamicToolsetManager {
         method: "notifications/tools/list_changed"
       });
 
-      console.log(`Dynamic toolset disabled: ${sanitizedToolsetName} (${modulesToUnregister.length} modules unregistered)`);
+      console.error(`Dynamic toolset disabled: ${sanitizedToolsetName} (${modulesToUnregister.length} modules unregistered)`);
       
       return {
         success: true,

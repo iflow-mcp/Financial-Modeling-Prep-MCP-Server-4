@@ -88,7 +88,7 @@ export class McpServerFactory {
     const accessToken = this._resolveAccessToken(serverAccessToken, config);
     const mode = this._resolveSessionMode(config);
     
-    console.log(`[McpServerFactory] Creating server in ${mode} mode`);
+    console.error(`[McpServerFactory] Creating server in ${mode} mode`);
 
     // Create the base MCP server with appropriate capabilities
     const isDynamicMode = mode === 'DYNAMIC_TOOL_DISCOVERY';
@@ -169,12 +169,12 @@ export class McpServerFactory {
       const serverModeOverride = enforcer.serverModeOverride;
       
       if (serverModeOverride) {
-        console.log(`[McpServerFactory] Server-level mode enforced: ${serverModeOverride}`);
+        console.error(`[McpServerFactory] Server-level mode enforced: ${serverModeOverride}`);
         return serverModeOverride;
       }
     } catch (error) {
       // ServerModeEnforcer not initialized, continue with session-based resolution
-      console.log('[McpServerFactory] No server-level mode enforcement, using session-based mode resolution');
+      console.error('[McpServerFactory] No server-level mode enforcement, using session-based mode resolution');
     }
 
     // Fall back to session-based mode resolution
@@ -223,7 +223,7 @@ export class McpServerFactory {
         // Each session gets its own isolated DynamicToolsetManager instance
         toolManager = new DynamicToolsetManager(mcpServer, accessToken);
         registerMetaTools(mcpServer, toolManager);
-        console.log(`[McpServerFactory] Created isolated toolset manager and registered meta-tools for dynamic mode`);
+        console.error(`[McpServerFactory] Created isolated toolset manager and registered meta-tools for dynamic mode`);
         break;
       
       case 'STATIC_TOOL_SETS':
@@ -247,7 +247,7 @@ export class McpServerFactory {
           toolSets = parseCommaSeparatedToolSets(toolSetsString);
         }
         
-        console.log(`[McpServerFactory] Loading static toolsets from ${source}: ${toolSets.join(', ')}`);
+        console.error(`[McpServerFactory] Loading static toolsets from ${source}: ${toolSets.join(', ')}`);
         registerToolsBySet(mcpServer, toolSets, accessToken);
         // toolManager remains undefined for static mode
         break;
@@ -255,7 +255,7 @@ export class McpServerFactory {
       case 'ALL_TOOLS':
       default:
         // For legacy mode, register all available tools
-        console.log(`[McpServerFactory] Loading all tools (Legacy Mode)`);
+        console.error(`[McpServerFactory] Loading all tools (Legacy Mode)`);
         registerAllTools(mcpServer, accessToken);
         // toolManager remains undefined for legacy mode
         break;
